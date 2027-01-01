@@ -1,0 +1,1452 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,array,enumitem}
+\usepackage[margin=26mm,headheight=14pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{18344B}
+\definecolor{link}{HTML}{00605A}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=link,urlcolor=link,
+pdftitle={When are almost all pairs of congruent balls in contact?},
+pdfauthor={Juan Camilo Osorio-Oviedo}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Contact numbers of congruent balls}
+\fancyhead[R]{\small\color{ink}J.\,C. Osorio-Oviedo}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{rem}{Remark}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\F}{\mathcal F}
+\newcommand{\rate}{\mathcal B}
+\newcommand{\cost}{\mathcal A}
+\setlist{itemsep=1pt,topsep=3pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{1.5pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{link}\textsc{Discrete geometry \quad / \quad Research manuscript \quad / \quad 1 January 2027}}\par
+\vspace{11pt}
+{\LARGE\bfseries\color{ink}When are almost all pairs of\\[3pt]congruent balls in contact?\par}
+\vspace{9pt}
+{\large Juan Camilo Osorio-Oviedo}\par
+\vspace{3pt}
+{\small AI-assisted research. Section~\ref{sec:checks} describes the scope of verification.}
+\end{center}
+\begin{abstract}
+Among \(n\) points in \(\mathbb R^d\) with mutual distances at least one,
+let \(D_d(n)\) be the minimum number of pairs at distance strictly greater
+than one. We show that almost all pairs can be contacts precisely when
+\(n=o(d^{3/2})\), as \(d\to\infty\). For \(n\ge(2+\epsilon)d\) we determine
+the order of \(D_d(n)\) uniformly. Its scale changes from \(n^2/d^{1/3}\)
+to \(n^4/d^3\) near \(d^{4/3}\), then to \(n^2\) near \(d^{3/2}\).
+We obtain sharp leading constants in part of this range. The proof combines
+a diagonal scaling of the distance matrix, a third-moment estimate for the
+centred packing and additive projections of classical ovoid codes. We also
+give finite certificates for the optimal linear coefficient at fixed dimension
+and a quantitative construction for larger packings.
+\end{abstract}
+
+\sect{The estimates}\label{sec:start}
+A packing is a set of points at mutual distances at least one. It represents
+open balls of radius \(1/2\) with disjoint interiors. Its contact graph joins
+points at distance one. Throughout, \(e(P)\) counts unordered edges and
+\[
+ f_d(n)=\max_{\substack{P\subset\RR^d\ \mathrm{packing}\\ |P|=n}}e(P),
+ \qquad D_d(n)=\binom n2-f_d(n).
+\]
+We allow the empty packing. For \(n\ge2\), the maximum is unchanged if the
+minimum distance is required to equal one. A line of equally spaced points has
+contacts, whereas a packing of strictly greater separation has none.
+
+Erd\H{o}s discussed shortest distances in 1946 and returned to the best linear
+constant in higher dimensions in 1975 \cite[p.~250]{E46}, \cite[p.~102]{E75}.
+We address the estimation question catalogued as Problem 1084.
+Our main results concern the range in which the contact graph can be close
+to complete. A regular simplex realizes a complete graph on \(d+1\) vertices.
+The \(2d\) vertices of a cross polytope, scaled to minimum distance one, miss
+just its \(d\) antipodal pairs. How far can \(n\) grow before the missing
+pairs occupy a positive fraction of the graph?
+
+\begin{thm}[Transition in the number of missing pairs]\label{t:phase}
+Let \(d\to\infty\) and \(n=n(d)\ge2\). Then
+\begin{equation}\label{eq:phase}
+ \boxed{\displaystyle\quad
+ \frac{f_d(n)}{\binom n2}\longrightarrow 1
+ \quad\Longleftrightarrow\quad n=o(d^{3/2}).\quad}
+\end{equation}
+For each fixed \(\epsilon>0\), uniformly in \(n\ge(2+\epsilon)d\),
+\begin{equation}\label{eq:all}
+  D_d(n)=\Theta_{\epsilon}\left(
+   n^2\min\left\{1,\max\left\{d^{-1/3},\frac{n^2}{d^3}\right\}\right\}\right).
+\end{equation}
+Here and throughout, an assertion for varying dimension holds along arbitrary
+sequences of dimensions tending to infinity.
+\end{thm}
+
+
+For example, when \(n=\lfloor d^{7/5}\rfloor\), the missing fraction has
+order \(d^{-1/5}\). On the other hand, \(n\sim \lambda d^{3/2}\) with
+any fixed \(\lambda>0\) forces a positive missing fraction, even if
+\(\lambda\) is small. The estimate concerns the complement of the contact
+graph. When that complement is dense it need not give the order of
+\(f_d(n)\) itself.
+
+Our second theorem records a sharp estimate in the first range and the
+finite inequalities that give it.
+
+\begin{thm}[Missing contacts]\label{t:missing}
+Set \(r=d+1\). For each integer \(2r<k\le n\),
+\begin{equation}\label{eq:missing}
+  2D_d(n)\ \ge\
+   \frac{(n-k+1)^2}{1+\sqrt[3]{r k(k-r)/(k-2r)^2}} .
+\end{equation}
+For each odd prime \(q\),
+\begin{equation}\label{eq:ovoid}
+ D_d(n)\le\frac{1}{q+1}\binom n2
+ \quad\text{if}\quad (q-1)(q^2+1)\le d,\quad n\le q^4.
+\end{equation}
+In particular, as \(d\to\infty\), for any fixed \(\epsilon>0\) and \(0<\gamma<1\),
+\begin{align}
+ D_d(n)&=\Theta_{\epsilon,\gamma}\big(n^2/d^{1/3}\big)
+ &&\text{if }(2+\epsilon)d\le n\le(1-\gamma)d^{4/3},\label{eq:order}\\
+ D_d(n)&\sim\frac{n^2}{2d^{1/3}}
+ &&\text{if }n/d\to\infty,\quad n\le(1-\gamma)d^{4/3}.\label{eq:sharp}
+\end{align}
+\end{thm}
+
+\begin{thm}[A second sharp bound]\label{t:second}
+If \(n/d\to\infty\) and \(n=o(d^{3/2})\), then
+\begin{equation}\label{eq:second}
+  2D_d(n)\ \ge\ (1-o(1))\,n^4/d^3.
+\end{equation}
+The leading constant is attained along the following sequences. Let \(q\)
+run through prime powers tending to infinity, let \(b<q\) be the size of an
+additive subgroup of \(\FF_q\), and suppose \(b=o(q)\). Set
+\begin{equation}\label{eq:sequence}
+  d=q^2(q/b-1)+q-1,\qquad n=q^4/b .
+\end{equation}
+Then \(2D_d(n)\sim n^4/d^3\). The ratio \(n/d^{4/3}\) is asymptotic to
+\(b^{1/3}\). In particular the sequences include the meeting point of the
+two scales, with \(b=1\), and examples with \(n/d^{4/3}\to\infty\).
+\end{thm}
+
+\paragraph{Related results.}
+Neroli \cite[Theorems~5.1 and 7.1]{Neroli} proves a limiting contact
+fraction of \(1/2\) for \(d^{3/2}=o(n)\) and \(n\le d^2/16\).
+His conclusions concern larger sizes than the transition in
+\eqref{eq:phase}. We use the centred Gram identity and the positivity
+of a third moment also present in his Section~3. Here bounding the number
+of nonzero excess distances lets us keep the leading constant in
+\eqref{eq:second}. Work near \(2d\) includes results on fixed offsets
+\cite{EPAD}. The interval \(n=2d+o(d)\) lies outside the uniform lower
+bound \eqref{eq:all}.
+
+
+We prove \eqref{eq:missing} by counting eigenvalues after a capped
+rescaling, then match it with the classical ovoid code. The second lower
+bound comes from entries of the matrix. An additive quotient of the code,
+with an extra weighted coordinate, joins the two regimes. The final
+sections discuss the linear coefficient, the fixed-dimension problem
+emphasized in \cite{E75}, and lower bounds from codes on algebraic curves.
+In particular we do not determine the numerical value of the linear
+coefficient in every dimension.
+
+
+\sect{How many pairs must be missing?}\label{sec:matrix}
+The usual spectral bounds for small spherical codes restrict the largest
+inner product \cite{Balla,He}. We want to count the pairs whose distances
+are \emph{strictly} above the minimum. Their excesses can be of quite
+different magnitudes. Our approach rescales the excess matrix so that
+its total mass is large compared with its largest row sum, while enough
+coordinates keep their original scale to retain the spectral information.
+
+\subsection*{Inertia after scaling}
+Take a packing \(p_1,\ldots,p_n\) in \(\RR^d\) and let \(m\) count its
+missing unordered pairs. Define the symmetric nonnegative matrix
+\[
+ A_{ii}=0,\qquad A_{ij}=\|p_i-p_j\|^2-1\quad(i\ne j).
+\]
+The support of \(A\) has size \(2m\). For a vector \(v\) with \(\sum v_i=0\),
+\begin{equation}\label{eq:inertia}
+ v^{\mathsf T}(I-A)v=2\Big\|\sum_i v_i p_i\Big\|^2.
+\end{equation}
+Indeed \(I-A\) is the all-ones matrix minus the matrix of squared
+distances. For \(0\le w_i\le1\), put \(Q=\diag(w_i)\), \(B=QAQ\).
+The following facts will be used with \(r=d+1\).
+\begin{enumerate}[label=(\roman*)]
+\item \(B\) has at most \(r\) strictly negative eigenvalues.
+\item \(B\) has at most one eigenvalue strictly above one.
+\item If \(k\) weights equal one, \(B\) has at least \(k-r\) eigenvalues
+at least one.
+\end{enumerate}
+
+For (i), restrict to \(\sum w_i v_i=0,\ \sum w_iv_i p_i=0\).
+On this subspace of codimension at most \(r\), the form of \(B\)
+equals \(\|Qv\|^2\). For (ii), impose just the first equation. The form
+is at most \(\|Qv\|^2\le\|v\|^2\). For (iii), impose both equations
+on vectors supported on the \(k\) chosen coordinates. This leaves a
+space of dimension at least \(k-r\) on which the form equals \(\|v\|^2\).
+All three conclusions follow by the min-max principle.
+
+\begin{lem}[Choice of scale]\label{l:scale}
+Let \(A\) be symmetric and entrywise nonnegative. Suppose that whenever
+at least \(k\) weights equal one the corresponding \(B\) has an eigenvalue
+at least one, where \(1\le k\le n\). For each \(0<b<1\) there are
+\(T>0\) and \(0<w_i\le1\), at least \(k\) of them equal to one, such that
+\begin{equation}\label{eq:scaling}
+ \max_i\sum_j B_{ij}\le T,\qquad
+ \sum_{i,j}B_{ij}\ge(n-k+1)b^2 T.
+\end{equation}
+\end{lem}
+\begin{proof}
+Set \(\eta=1-b\). For each \(T>0\) use the map on the unit cube
+\[
+ F_T(v)_i=\frac{1}{\max\{1,\ \eta+(Av)_i/T\}}.
+\]
+It reverses the coordinatewise order. Its square \(G=F_T\circ F_T\)
+preserves order. The coordinatewise supremum \(x\) of all \(v\le G(v)\)
+is the greatest fixed point of \(G\). Indeed \(G(x)\) dominates all
+these \(v\), so \(x\le G(x)\), which in turn gives \(G(x)\le G(G(x))\).
+By maximality \(G(x)\le x\).
+
+Put \(y=F_T(x)\). We have \(F_T(y)=x\) and \(G(y)=y\), so \(y\le x\).
+Then
+\[
+ x_i(\eta T+(Ay)_i)=\min\{T,\eta T+(Ay)_i\}
+ \le \min\{T,\eta T+(Ax)_i\}=y_i(\eta T+(Ax)_i).
+\]
+Summing cancels the mixed terms by symmetry. Since \(\eta T>0\), this
+forces \(x=y\). Write \(w(T)=x\). All entries are positive. The row sums
+\(R_i(T)=w_i(T)(Aw(T))_i\) satisfy
+\[
+ R_i(T)\le T,\qquad
+ R_i(T)=T(1-\eta w_i(T))\ge bT\quad\text{if }w_i(T)<1.
+\]
+
+We need that the weights do not decrease with \(T\). For \(S\ge T\) let
+\(c=S/T\). On the part of the cube with \(w(T)\le v\le c w(T)\)
+we have \(F_S(v)\ge F_T(w(T))=w(T)\), and
+\(F_S(v)\le F_S(w(T))\le cF_T(w(T))=c w(T)\). For the last inequality
+use \(\max(1,\eta+t/c)\ge c^{-1}\max(1,\eta+t)\) for \(t\ge0\).
+Thus \(w(T)\le F_S(F_S(w(T)))\), and the supremum characterization
+gives \(w(T)\le w(S)\). The row sums are consequently nondecreasing.
+
+Take the first \(T\) in the sequence \(b^{-j}/2\), \(j=0,1,\ldots\),
+with at least \(k\) unit weights. For large \(T\) even the all-ones
+vector is fixed by \(F_T\). The first term \(1/2\) cannot work since
+the largest eigenvalue is at most the largest row sum. At the preceding
+term \(bT\), at least \(n-k+1\) weights are below one. Their row sums
+are at least \(b^2 T\) there, and remain so at \(T\).
+\end{proof}
+
+\subsection*{A cubic moment bound}
+Apply Lemma~\ref{l:scale} with \(2r<k\le n\), justified by (iii).
+Let \(u\) be the sum of the positive eigenvalues of \(B\). Since
+\(\tr B=0\), it is also the sum of the absolute values of the negative
+eigenvalues. Put
+\[
+ h=\frac{k-r}{r}>1,\qquad C=\frac{1}{1-h^{-2}},\qquad
+ L=\sum_{\lambda<0}|\lambda|^3,
+\]
+where sums include multiplicities. We have \(u\ge k-r=hr\) by (iii).
+The cubic trace is nonnegative by entrywise nonnegativity of \(B\).
+Using (i), (ii) and the row bound gives
+\begin{equation}\label{eq:cubic}
+ h^2u\le u^3/r^2\le L\le\sum_{\lambda>0}\lambda^3\le T^3+u.
+\end{equation}
+Here the second inequality follows by H\"older and the last puts the
+largest eigenvalue aside. It follows that \(L\le CT^3\).
+
+Writing \(S_-=\sum_{\lambda<0}\lambda^2\), we have
+\[
+ hu\le u^2/r\le S_-\le r^{1/3}L^{2/3}.
+\]
+The sum of the squares of the positive eigenvalues is at most \(T^2+u\).
+We conclude that
+\begin{align*}
+ \tr B^2&\le T^2+(1+1/h) S_-\\
+ &\le\left(1+(1+1/h)r^{1/3} C^{2/3}\right)T^2
+  =\left(1+\sqrt[3]{\frac{r k(k-r)}{(k-2r)^2}}\right)T^2 .
+\end{align*}
+Cauchy--Schwarz on the support of \(A\) now gives
+\[
+ (n-k+1)^2 b^4 T^2\le
+ \Big(\sum_{i,j} B_{ij}\Big)^2\le 2m\sum_{i,j} B_{ij}^2
+ =2m\,\tr B^2.
+\]
+Cancel \(T^2\) \emph{before} sending \(b\) up to one. No convergence of
+the chosen scalings is needed. This proves \eqref{eq:missing} for every
+packing and hence for the optimum.
+
+
+\sect{The matching code}\label{sec:ovoid}
+We spell out the particular parameters of the classical ovoid code
+\cite[Theorem~1.1]{DH}. See also Lin and Niu \cite[Section~3]{LN}
+for its use in a related coding problem. Let \(q\) be an odd prime,
+\(E=\FF_{q^2}\), and \(N(z)=z^{q+1}\) its norm to \(\FF_q\).
+Use the words of length \(q^2+1\)
+\begin{equation}\label{eq:word}
+ \left(\big(aN(z)+\ell(z)+b\big)_{z\in E},\,a\right),
+ \qquad a,b\in\FF_q,\quad \ell\in\operatorname{Hom}_{\FF_q}(E,\FF_q).
+\end{equation}
+The parameters form a four-dimensional vector space. We count the zeros
+for each nonzero parameter tuple.
+
+If \(a=0\) and \(\ell\ne0\), there are \(q\) zeros on \(E\) and one
+more at the last coordinate. For a nonzero constant there is only the
+last zero. If \(a\ne0\), a translation completes the square on \(E\).
+Indeed, writing \(E=\FF_q(\sqrt t)\) for a nonsquare \(t\), the norm
+is \(x^2-ty^2\), a nonsingular quadratic form in odd characteristic.
+Each such word has either one or \(q+1\) zeros. The zero norm has just
+one preimage and each nonzero value has \(q+1\), by cyclicity of
+\(E^\times\). For each \(a\ne0,\ell\) just one choice of \(b\) gives
+the zero level. In particular the encoding is injective. Precisely
+\[
+ (q-1)+(q-1)q^2=(q-1)(q^2+1)=:d_q
+\]
+nonzero words have a single zero.
+
+Map the letters to the vertices of a centred regular simplex of side
+one in \(\RR^{q-1}\), one orthogonal copy per coordinate, and divide
+the resulting vectors by \(\sqrt{q^2-q}\). Squared distances are Hamming
+distances divided by \(q^2-q\). Consequently the \(q^4\) points form
+a packing in \(\RR^{d_q}\). By linearity of the code, each word has
+exactly \(d_q\) missing neighbours. For \(n\le q^4\), a uniformly chosen
+\(n\)-subset has expected missing count
+\[
+ \binom n2\frac{d_q}{q^4-1}=\frac{1}{q+1}\binom n2 .
+\]
+The formula includes \(n=0,1\). Some subset does at least this well,
+and zero padding gives \eqref{eq:ovoid} for all \(d\ge d_q\).
+
+\begin{proof}[Conclusion of Theorem~\ref{t:missing}]
+Take the largest prime \(q\le d^{1/3}\). For large \(d\) it is odd, and
+\(q/d^{1/3}\to1\) by the prime number theorem. Then \(d_q\le q^3\le d\)
+and \(q^4\ge(1-\gamma)d^{4/3}\) eventually. This proves the required
+upper estimates. For \eqref{eq:order}, use
+\(k=\lfloor(n+2r)/2\rfloor\) in \eqref{eq:missing}. For large \(d\),
+both \(k-2r\) and \(n-k+1\) are bounded below by a positive multiple
+of \(n\) depending only on \(\epsilon\). The denominator is
+\(O_\epsilon(d^{1/3})\).
+
+For \eqref{eq:sharp}, choose \(k=\lceil\sqrt{nr}\rceil\).
+Here \(k/r\to\infty\) and \(k/n\to0\). The numerator is asymptotic
+to \(n^2\) and the denominator to \(d^{1/3}\), as required.
+\end{proof}
+
+\subsection*{The corresponding angular scale}
+For comparison with the spherical problem, let \(\sigma(d,n)\) be the
+minimum possible largest inner product among \(n\) unit vectors in
+\(\RR^d\). The same elementary cubic estimate and the same code give
+\begin{equation}\label{eq:sphere}
+ \sigma(d,n)\sim d^{-2/3}
+ \quad\text{under the hypotheses of \eqref{eq:sharp}.}
+\end{equation}
+We include the argument to separate the angular and counting problems.
+The exponent and closely related constructions appear in
+\cite[Remark~4]{Balla}. For the cubic method see also the proof of
+\cite[Lemma~2.1]{He}.
+
+In the simplex realization before scaling, each point has squared norm
+\((q^2+1)(q-1)/(2q)\). Normalizing to unit length gives largest inner
+product at most \(1/(q^2+1)\). Conversely, let \(G\) be the Gram matrix
+of \(n\) unit vectors with off-diagonal entries at most \(s\), where
+\(0\le s<1\). For the all-ones matrix \(J\), the matrix
+\[
+ A=I+\frac{sJ-G}{1-s}
+\]
+is entrywise nonnegative with zero diagonal. It has at least \(n-d\)
+eigenvalues at least one by restriction to the kernel of \(G\), and
+at most one eigenvalue above one by restriction to \(\1^\perp\).
+Its largest eigenvalue is at most \(T=1+ns/(1-s)\).
+
+The calculation of \eqref{eq:cubic} with at most \(d\) negative
+eigenvalues now yields, for \(n>2d\),
+\[
+ T^3\ \ge\ u^3/d^2-u\ \ge\ (n-d)^3/d^2-(n-d)
+   =n(n-d)(n-2d)/d^2,
+\]
+since \(u\ge n-d>d\). Under the stated assumptions,
+\(n/d^{2/3}\to\infty\), so \(s=0\) is impossible eventually and the
+inequality gives \(s\ge(1-o(1))d^{-2/3}\). This proves \eqref{eq:sphere}.
+The support estimate \eqref{eq:missing} has no common-sphere hypothesis.
+
+
+\sect{Using the entries of the excess matrix}\label{sec:entries}
+Near the second threshold we need information lost in the spectral
+argument. If only a few pairs fail to touch, we can remove a small
+exceptional set so that the mean excess in \emph{each} row is small.
+This allows a comparison with the third moment of the centred Gram
+matrix in which the diagonal contribution is asymptotic to the number
+of points.
+
+\begin{prop}\label{p:second}
+Let \(d\ge1\), \(n\ge2\), and let \(m\) be the number of missing pairs
+in a packing of \(n\) points. If \(0<t\le 1/32\) and \(2m\le t^2n^2\), then
+\begin{equation}\label{eq:finite2}
+ \pos{((1-t)n-1)^2-dn}^{3}(1-12t-32t^2)^2
+  \ \le\ 2m\,d^3n^2(1+12t)^6 ,
+\end{equation}
+where \(x_+=\max(0,x)\).
+\end{prop}
+\begin{proof}
+Remove all vertices incident to more than \(tn\) missing pairs.
+The sum of missing degrees is \(2m\), so at least \(N\ge(1-t)n\)
+vertices remain, where \(N\) denotes their number. On this set let
+\(A\) be the excess matrix of Section~\ref{sec:matrix}, and put
+\[
+ \theta=2t,\qquad h_i=\frac1N\sum_j A_{ij},\qquad
+ S_k=\sum_{i,j} A_{ij}^k .
+\]
+Each row has at most \(tn\le\theta N\) nonzero entries. For any two
+rows there is a column in which both vanish, since \(2\theta<1\).
+The corresponding point is at distance at most one from each of the
+two points, allowing coincident indices. Thus \(0\le A_{ij}\le3\)
+and \(h_i\le3\theta\).
+
+For \(P=I-J/N\), where \(J\) has all entries one, let
+\(G=P(I-A)P\). By \eqref{eq:inertia}, \(G\) is twice the Gram matrix
+of the points centred at their mean. In particular it is positive
+semidefinite of rank at most \(d\). Its trace is
+\(N-1+\sum_i h_i\). Orthogonal projection contracts the Frobenius norm,
+so Cauchy--Schwarz gives
+\begin{equation}\label{eq:S2}
+ (N-1)^2\le d\,\tr(G^2)\le d\,(N+S_2).
+\end{equation}
+
+
+The Gram identity also reads
+\[
+ G_{ij}=\1_{i=j}-A_{ij}+h_i+h_j-\frac{1+\sum_\ell h_\ell}{N}.
+\]
+For a Gram representation \(G_{ij}=v_i\cdot v_j\),
+\(\sum_{ij}G_{ij}^3=\|\sum_i v_i^{\otimes3}\|^2\ge0\).
+These are the centring and positivity facts used also by Neroli
+\cite[(3.2) and the proof of (3.4)]{Neroli}. We estimate the loss
+from replacing \(G_{ij}\) by \(-A_{ij}\) off the diagonal.
+
+For a list of \(s\) nonnegative entries \(a_j\), summing
+\((a_i-a_j)(a_i^2-a_j^2)\ge0\) over ordered pairs gives
+\[
+  \Big(\sum_j a_j\Big)\Big(\sum_j a_j^2\Big)
+  \le s\sum_j a_j^3 .
+\]
+Together with \((\sum a_j)^2\le s\sum a_j^2\), this gives, on the
+support of row \(i\),
+\[
+  h_i\sum_j A_{ij}^2\le\theta\sum_j A_{ij}^3,\qquad
+  N h_i^3\le\theta^2\sum_j A_{ij}^3.
+\]
+Bound the diagonal cubes of \(G\) by \((1+6\theta)^3\).
+Off the diagonal use \((u-a)^3\le -a^3+3ua^2+u^3\)
+for \(u=h_i+h_j\), \(a=A_{ij}\), and
+\(u^3\le4(h_i^3+h_j^3)\). It follows that
+\[
+ 0\le\sum_{ij}G_{ij}^3
+ \le N(1+6\theta)^3-S_3+(6\theta+8\theta^2)S_3 .
+\]
+Finally \(S_2^3\le 2m S_3^2\) by H\"older on the support.
+Combining these inequalities with \eqref{eq:S2} and
+\((1-t)n\le N\le n\) proves \eqref{eq:finite2}. All factors raised
+to even powers in this last comparison are nonnegative in the indicated
+range of \(t\).
+\end{proof}
+
+
+Two consequences will be useful. First, if \(n\ge8d\), then
+\begin{equation}\label{eq:coarse}
+ \frac{2D_d(n)}{n^2}\ge
+  \frac{1}{1024}\min\left\{1,\frac{n^2}{d^3}\right\}.
+\end{equation}
+Indeed take \(t=1/32\). The assertion is immediate if \(2D_d(n)>t^2n^2\).
+Otherwise the positive part in \eqref{eq:finite2} is at least \(n^2/2\),
+\(1-12t-32t^2\ge1/2\), and \(1+12t\le3/2\).
+Substitution suffices since \(32(3/2)^6<1024\).
+Second, along any sequence with \(n/d\to\infty\) and \(D_d(n)=o(n^2)\),
+take \(t=\sqrt{2D_d(n)}/n+1/n\). Then \(t\to0\) and the positive
+part is \((1-o(1))n^2\). We obtain \eqref{eq:second} along this sequence.
+
+\sect{Projecting the alphabet}\label{sec:quotient}
+Subfield codes of ovoids use traces to reduce the alphabet
+\cite{DH}. Our construction works with an arbitrary additive quotient on
+the \(q^2\) ordinary coordinates and retains the original alphabet with
+a different scale on the last coordinate. This compensates exactly for
+the change in the number of zeros.
+
+\begin{prop}\label{p:projected}
+Let \(q\) be a prime power, \(H<(\FF_q,+)\) a proper subgroup,
+\(b=|H|\), and \(h=q/b\). In dimension \(d_0=q^2(h-1)+q-1\) there is a
+packing of \(n_0=q^3h\) points, each missing exactly
+\[
+ M=(q-1)q^2+h-1
+\]
+of its possible neighbours. For \(d\ge d_0\) and \(n\le n_0\),
+\begin{equation}\label{eq:qproj}
+ D_d(n)\ \le\ \frac{M}{n_0-1}\binom n2\ \le\ \frac1h\binom n2 .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Let \(E=\FF_{q^2}\), \(N(z)=z^{q+1}\). Use the words
+\[
+ \left(\left(aN(z)+\ell(z)+c+H\right)_{z\in E},\,a\right),
+ \qquad a\in\FF_q,\quad
+ \ell\in\operatorname{Hom}_{\FF_q}(E,\FF_q),\quad c+H\in\FF_q/H .
+\]
+Take an \(h\)-vertex regular simplex of side one for each ordinary
+coordinate. On the last coordinate take a \(q\)-vertex regular simplex
+of side \(\sqrt b\). Use pairwise orthogonal spaces for all coordinates,
+giving dimension \(d_0\).
+
+Distances depend only on the difference of the parameter tuples.
+Put \(L=q(q-b)>0\). When \(a=0\) and \(\ell\ne0\), the linear form
+has \(q\) preimages of each value. Thus \(qb\) ordinary coordinates
+of the difference vanish, giving squared distance \(L\). A nonzero
+constant instead gives squared distance \(q^2\).
+
+When \(a\ne0\), the polar form of \(N\) is
+\[
+ N(z+w)-N(z)-N(w)=\operatorname{Tr}_{E/\FF_q}(zw^q).
+\]
+It is nondegenerate by separability and bijectivity of Frobenius, also
+in characteristic two. Hence translation in \(E\) changes \(aN+\ell+c\)
+to \(aN+c'\), with \(c'-c\) depending only on \(a,\ell\). The norm
+has one preimage of zero and \(q+1\) of each nonzero value. Consequently
+the number of vanishing ordinary coordinates is
+\(b(q+1)-q\1_{c'\in H}\). Adding \(b\) for the last coordinate gives
+squared distance \(L+q\1_{c'\in H}\).
+
+In particular all \(q^3h\) tuples give distinct points and division by
+\(\sqrt L\) yields a packing. For each \(a\ne0,\ell\) just one coset for
+\(c\) gives a missing pair. There are also \(h-1\) nonzero constants.
+The count and the first inequality now follow by uniform sampling as
+before. The second uses \(h(h-1)+1\le hq^2\).
+\end{proof}
+
+
+\begin{proof}[Proof of Theorems~\ref{t:phase} and~\ref{t:second}]
+We first choose parameters for arbitrary \(n,d\). For any real \(x\)
+such that \(x\ge d^{1/3}\) and \(xd\ge2n\), we have
+\begin{equation}\label{eq:dyadic}
+  D_d(n)\le\frac{8x^2}{d}\binom n2 .
+\end{equation}
+This is automatic if \(8x^2\ge d\). Otherwise choose a power of two
+\(q\) in \((x,2x]\), then the largest power of two \(h\le d/q^2\).
+We have \(2\le h\le q\), since \(d/q^2>2\) and \(d\le x^3<q^3\).
+The binary vector space \(\FF_q\) has an additive subgroup of index \(h\).
+Moreover
+\[
+ d_0\le q^2h\le d,\qquad
+ n_0=q^3h>qd/2\ge n,\qquad 1/h<2q^2/d\le8x^2/d .
+\]
+Apply Proposition~\ref{p:projected}.
+
+Define \(s=\max\{d^{-1/3},n^2/d^3\}\). Choosing \(x=\max\{d^{1/3},2n/d\}\)
+gives
+\[
+ \frac{2D_d(n)}{n^2}\le32\min\{1,s\}.
+\]
+In particular if \(n=o(d^{3/2})\) then \(D_d(n)=o(n^2)\). The reverse
+direction follows from \eqref{eq:coarse} whenever \(n\ge8d\), and
+\(n^2/d^3\le64/d\) when \(n<8d\). Since \(2\le n\), the ratio
+\(n^2/\binom n2\) stays bounded. This proves \eqref{eq:phase}.
+
+
+For a finite lower estimate, let \(0<\eta\le1\) satisfy
+\(2(d+1)+2\eta n\le n\). With \(r=d+1\) and
+\(k=\lceil2r+\eta n\rceil\), \eqref{eq:missing} gives
+\[
+ \frac{2D_d(n)}{n^2}\ge
+ \frac{\eta^2}{1+\sqrt[3]{2d/\eta^2}}
+ \ge\frac{\eta^3}{3d^{1/3}}.
+\]
+For \(n<8d\), \(s\le64d^{-1/3}\). For \(n\ge8d\) combine this
+lower estimate with \eqref{eq:coarse}. In either case
+\[
+ \frac{\eta^3}{1024}\min\{1,s\}
+   \le \frac{2D_d(n)}{n^2}.
+\]
+Given \(\epsilon>0\), take \(\eta=\epsilon/(4(2+\epsilon))\)
+for \(n\ge(2+\epsilon)d\) and \(d\ge4/\epsilon\). This proves \eqref{eq:all}.
+
+Under the hypotheses of Theorem~\ref{t:second}, \eqref{eq:phase} allows
+us to apply the consequence of \eqref{eq:finite2} noted above.
+Finally in \eqref{eq:sequence}, \(h=q/b\to\infty\), \(d\sim q^2h\)
+and \(n=q^3h\), so
+\[
+  n/d\sim q,\qquad n^2/d^3\sim1/h,\qquad
+  M/(n-1)\sim1/h .
+\]
+The upper bound \eqref{eq:qproj} therefore matches \eqref{eq:second}
+including the leading constant.
+\end{proof}
+
+
+\sect{Selecting vectors from quadratic-form packings}\label{sec:dg}
+The change at \(d^{3/2}\) raises a natural question about larger scales.
+Neroli \cite[Sections~7 and 8]{Neroli} obtains a contact fraction
+\(1/12-o(1)\) from binary quadratic forms and asks whether the constant
+can be raised when \(d^{5/2}=o(n)\). We show that selecting vectors
+from that example, even with arbitrary dependence on the bases and the
+signs, cannot do this. In fact the obstruction starts above \(d^2\).
+It is specific to this family. These codes have a substantial existing
+spectral theory. In particular, Feng, Ge and Hu \cite[Theorem~3.1 and
+Appendix~A]{FGH} give the eigenmatrices of a refined Lee-distance scheme
+on quaternary Delsarte--Goethals codes. We make no claim to new spectra.
+We give a direct bound on the binary radical condition and use fourth
+moments to treat selections of arbitrary signed vectors.
+
+Let \(q=2^m\) with \(m\ge3\) odd, \(D=2q\), \(V=\FF_q\times\FF_2\),
+and \(\tau=\operatorname{Tr}_{\FF_q/\FF_2}\). Index the bases by
+\(i=(s,a)\in\FF_q^2\). The alternating forms are
+\begin{align*}
+ B_{s,a}((x,u),(y,v))
+ &=\tau(s^2xy)+\tau(sx)\tau(sy)+u\tau(sy)+v\tau(sx)\\
+ &\hspace{1.3em}+\tau\big(a(x^2y+xy^2)\big).
+\end{align*}
+Choose a binary quadratic form \(Q_i\) with polar form \(B_i\).
+Write \(X_i\) for the vectors
+\[
+  D^{-1/2}\big((-1)^{Q_i(z)+\ell(z)+e}\big)_{z\in V},
+  \quad \ell\in V^*,\quad e\in\FF_2 ,
+\]
+where \(V^*\) is the binary dual. Each \(X_i\) consists of an orthonormal
+basis and its negatives. Let \(X=\bigcup_i X_i\).
+
+\begin{thm}\label{t:allsub}
+For every \(Y\subseteq X\) of size \(N\ge2\), the fraction of unordered
+pairs in \(Y\) at the minimum distance of \(X\) is
+\[
+  \frac1{12}+O\left(\frac{D}{\sqrt N}+\frac{D^2}{N}+\frac1D\right).
+\]
+In particular, if \(N/D^2\to\infty\), this fraction tends to \(1/12\)
+and the minimum distance of \(Y\) equals that of \(X\) for all
+sufficiently large \(D\).
+\end{thm}
+
+
+\subsection*{Mixing of the radical condition}
+We recall the radical calculation of \cite[Section~7]{Neroli} to
+record a subspace representation of its indicator. For a parameter
+difference \((c,b)\), the radical consists of \((x,u)\) satisfying,
+with \(t=u+\tau(sx)\),
+\[
+ \tau(cx)=0,\qquad c^2 x+tc+bx^2+\sqrt{bx}=0 .
+\]
+These follow by collecting the coefficients of \(v\) and \(y\) under
+the trace, using \(\tau(zy^2)=\tau(\sqrt z\,y)\). If \(b\ne0\),
+squaring gives at most four possibilities for \(x\) at each \(t\).
+The dimension is even since \(m+1\) is even and alternating forms have
+even rank. Thus the radical has size one or four. If \(b=0,\ c\ne0\)
+the equations give \(cx=t\) and \(t=0\), since \(\tau(1)=1\).
+
+Let \(R(c,b)\) be one for a nonzero difference with radical size four
+and zero otherwise. For fixed \(x\ne0\), \(t\in\FF_2\), let
+\[
+ H_{x,t}=\{(c,b):\ \tau(cx)=0,\quad
+     bx^3+\sqrt{bx^3}=(cx)^2+t(cx)\}.
+\]
+This is an additive subgroup of size \(q\). Indeed \(y=cx\) can take
+the \(q/2\) trace-zero values, and for each, exactly two values of
+\(z=bx^3\) give \(z+\sqrt z=y^2+ty\). The map on the left has kernel
+\(\FF_2\) and image the trace-zero subspace. Multiplication of the
+radical equation by \(x\) now yields
+\begin{equation}\label{eq:hr}
+ 3R(c,b)=\1_{c=0}+
+ \sum_{x\ne0,\ t\in\FF_2}\1_{H_{x,t}}(c,b)
+ -(2q-1)\1_{(c,b)=(0,0)} .
+\end{equation}
+Here \(x=0,u=1\) accounts for the first term. In particular \(R\) depends
+only on the difference.
+
+
+Consider the real symmetric matrix \(\mathcal R_{ij}=R(i-j)\).
+Summing \eqref{eq:hr} gives its row sum
+\(p q^2=(q-1)(2q-1)/3\). We claim that
+\begin{equation}\label{eq:rmix}
+  \|\mathcal R-pJ\|_{\mathrm{op}}\le(5q+1)/3 .
+\end{equation}
+Indeed, the characters \((-1)^{\tau(\alpha c+\beta b)}\) diagonalize
+convolution. For a nontrivial character, three times the eigenvalue is
+\[
+ q\left(\1_{\beta=0}+
+   \#\{(x,t):(\alpha,\beta)\in H_{x,t}^{\perp}\}\right)-(2q-1).
+\]
+We bound the count by six. Put \(A=\alpha/x\), \(B=\beta/x^3\).
+In the coordinates \(y=cx,z=bx^3\) the character must be trivial
+on \((0,1)\), so \(\tau(B)=0\). Write \(B=v+v^2\). On \(H_{x,t}\),
+\[
+  \tau(Bz)=\tau\big(v(z+\sqrt z)\big)=\tau\big((\sqrt v+tv)y\big).
+\]
+Since \(y\) runs through the trace-zero hyperplane,
+\(A=\sqrt v+tv+\epsilon\) for some \(\epsilon\in\FF_2\).
+If \(t=0\), then \(A^2+A^4=B\), or
+\(\alpha^2 x^2+\alpha^4=\beta x\), with at most two possible \(x\).
+If \(t=1\), then \(A^2=B+\epsilon\), giving
+\(\alpha^2 x=\beta+\epsilon x^3\), with at most four possible \(x\)
+over both choices of \(\epsilon\). None of these polynomial equations
+is an identity for a nontrivial character. This proves \eqref{eq:rmix}.
+
+
+\subsection*{Moments of a selection}
+For unit vectors put \(g(u,v)=\sqrt D\,\langle u,v\rangle\).
+Across distinct bases, \(g\in\{-1,1\}\) if \(\mathcal R_{ij}=0\)
+and \(g\in\{-2,0,2\}\) otherwise. To see this, square the character
+sum for \(Q_i+Q_j+\ell\) and group pairs by their difference. The square equals \(D\)
+times the sum of that character on the radical, where its exponent is
+linear. The latter sum is zero or the size of the radical. Each radical
+of size four admits a linear functional cancelling the restriction of the
+quadratic form, and either sign is available. Thus the minimum distance
+of \(X\) corresponds exactly to \(g=2\), and the \(2Dq^2\) vectors are
+distinct.
+
+For any unordered pair of different coordinates \(z,w\in V\), define the
+column \(F_{z,w}(u)=D u_z u_w\), \(u\in X\). These sign columns are
+mutually orthogonal and orthogonal to the constant column. Indeed,
+averaging over \(\ell\) leaves only comparisons between
+\(\{z,z+t\}\) and \(\{w,w+t\}\) for the same \(t\ne0\). For different
+pairs the exponent of the product is \(B_i(t,z+w)\), with \(t,z+w\)
+linearly independent over \(\FF_2\). If their first coordinates \(x,y\)
+are distinct and nonzero, the average over \(a\) vanishes because
+\(x^2y+xy^2\ne0\). Otherwise their span contains \((0,1)\), and the
+alternating pairing equals \(\tau(sx')\) for some \(x'\ne0\). It then
+averages to zero over \(s\).
+
+
+Bessel's inequality applied to the indicator of \(Y\) gives, for any
+ordering of \(V\),
+\begin{equation}\label{eq:sel2}
+  \sum_{u,v\in Y}g(u,v)^2
+  =N^2+\frac2D\sum_{z<w}\left(\sum_{u\in Y}F_{z,w}(u)\right)^2
+  =N^2+O(D^2N).
+\end{equation}
+The same orthogonality yields, for every unit vector \(z\),
+\[
+ \sum_{u\in X}\langle z,u\rangle^4
+   =\frac{|X|}{D^2}\left(3-2\sum_j z_j^4\right)\le 3|X|/D^2.
+\]
+This follows by expanding the square of
+\(D\langle z,u\rangle^2=1+2\sum_{j<k}z_j z_kF_{j,k}(u)\).
+By H\"older, taking \(z\) parallel to the sum if nonzero,
+\begin{equation}\label{eq:sel4}
+  \left\|\sum_{u\in Y}u\right\|^2
+  \le N^{3/2}(3|X|/D^2)^{1/2}=O(\sqrt D\,N^{3/2}).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{t:allsub}]
+For vectors from different bases we have the identity
+\[
+ \1_{g=2}=\tfrac18(g^2-1+\mathcal R_{ij})
+            +\tfrac14\mathcal R_{ij}\,g .
+\]
+Summing over ordered pairs in \(Y\), we may include same-basis pairs
+on the right at a cost \(O(DN)\). Each vector has at most \(2D\)
+same-basis partners and only itself and its opposite have nonzero
+\(g^2\) there, equal to \(D\).
+
+
+Write \(w_i=|Y\cap X_i|\), \(v_i=\sum_{u\in Y\cap X_i}u\).
+We have \(\sum_i w_i^2\le 2DN\) and
+\(\sum_i\|v_i\|^2\le\sum_i w_i=N\), by orthogonality within each
+basis and cancellation of opposites. Using \eqref{eq:rmix},
+\[
+ \sum_{i,j}\mathcal R_{ij}w_iw_j=pN^2+O(D^2N).
+\]
+Applying the same operator norm bound to each coordinate, and using
+\eqref{eq:sel4}, gives
+\begin{align*}
+ \sqrt D\sum_{i,j}\mathcal R_{ij}\langle v_i,v_j\rangle
+  &=\sqrt D\left(p\left\|\sum_i v_i\right\|^2+O(DN)\right)\\
+  &=O(DN^{3/2}+D^{3/2}N).
+\end{align*}
+Together with \eqref{eq:sel2}, this gives
+\(pN^2/8+O(D^2N+DN^{3/2})\) ordered pairs at the minimum distance.
+Divide by \(N(N-1)\) and use \(p=2/3+O(1/D)\).
+\end{proof}
+
+The scale in this assertion cannot be extended to all sets of order
+\(D^2\). With \(a=0\) and all \(s\), we get \(2Dq=D^2\) vectors.
+No two reach \(g=2\). Rescaled to its own minimum distance, this
+subfamily has contact fraction tending to \(1/2\) \cite[Theorem~7.1]{Neroli}.
+
+
+\sect{The linear coefficient at fixed dimension}\label{sec:fixed}
+Write \(\kappa_j\) for the volume of the Euclidean unit ball in \(j\)
+dimensions, with \(\kappa_0=1\). Let
+\(c_d=\sup_{m\ge1}f_d(m)/m\). The existence of the limit \(f_d(m)/m\to c_d\)
+is classical by superadditivity. It can also be viewed as a ground-state
+energy calculation for the pair potential \(+\infty\) below one, \(-1\)
+at one and zero above one \cite[Section~1.3]{BL}.
+
+Neroli \cite[Theorem~2.1]{Neroli} uses translates of a ball to prove
+\[
+ \big|f_d(N+m)-f_d(N)-c_dm\big|
+ \le \frac{4d\sqrt d}{d-1}\,c_dm^{1-1/d}
+ \qquad(d\ge2,\ N\ge0,\ m\ge1).
+\]
+This controls increments uniformly in \(N\). We use the window method
+at \(N=0\), retaining the transverse volume ratio to improve the constant
+there. The same argument yields a finite calculation of \(c_d\) to
+prescribed relative accuracy. We include it both for comparison and
+to make the certificate explicit. The strict upper bound below instead
+comes from a translation of one entire packing relative to another.
+
+
+For integers \(d,k\ge1\), enumerate all simple graphs on \(m\) vertices,
+\(1\le m\le(k+1)^d\), that arise as the full contact graph of a packing
+inside a closed ball of radius \(k/2\) in \(\RR^d\). Denote the largest
+ratio of edges to vertices on this list by \(P_d(k)\). The one-vertex
+graph ensures the list is nonempty.
+
+\begin{thm}[Effective estimate]\label{t:main}
+The nondecreasing rational sequence \(P_d(k)\) converges to \(c_d\), with
+\begin{equation}\label{eq:window}
+  (1-1/k)^d c_d\ \le\ P_d(k)\ \le\ c_d .
+\end{equation}
+For \(d\ge2,\ n\ge1\),
+\begin{equation}\label{eq:bulk}
+ \boxed{\quad c_d\big(n-K_dn^{1-1/d}\big)\le f_d(n)
+          \le c_dn-\min(d,n),\quad
+ K_d=\frac{d}{d-1}\left(1+\frac{2\kappa_{d-1}}{\kappa_d}\right).\quad}
+\end{equation}
+Thus \(c_d\) is the least constant in the linear upper bound, and
+\(f_d(n)\sim c_dn\) for each fixed \(d\). In dimension one, \(c_1=1\) and
+\(f_1(n)=n-1\) for \(n\ge1\).
+\end{thm}
+
+For clarity, the finite calculations defining \(P_d(k)\) have no input
+\(f_d(m)\). Put the window centre at the origin. For a labelled graph,
+use \(dm\) real variables for its coordinates. Impose squared norms at most
+\(k^2/4\), squared distances one on edges, and squared distances strictly
+above one on nonedges. Real quantifier elimination decides each such system
+\cite[Section~2]{Basu}. Neither rationality of the coordinates nor numerical
+recognition of equality is necessary. The list is very large. Our result
+concerns effective accuracy and gives no practical complexity bound.
+
+For example, for any \(k>d\), with \(x_+=\max(0,x)\), one has
+\begin{equation}\label{eq:finite}
+ P_d(k)\pos{n-K_dn^{1-1/d}}\le f_d(n)\le
+ \frac{P_d(k)}{1-d/k}n-\min(d,n).
+\end{equation}
+Thus one calculation, fixed independently of \(n\), gives bounds at every
+size. Bernoulli's inequality gives
+\(0\le(c_d-P_d(k))/c_d\le d/k\).
+Thus to approximate \(c_d\) from below to relative accuracy
+\(0<\varepsilon<1\), the vertex cap
+\((1+\lceil d/\varepsilon\rceil)^d\) suffices. The upper coefficient in
+\eqref{eq:finite} has relative excess at most \(d/(k-d)\).
+Equivalently one may use the convergent series
+\[
+ c_d=P_d(1)+\sum_{j\ge0}\big(P_d(2^{j+1})-P_d(2^j)\big).
+\]
+The coefficient has a second description, by rational linear programs on
+abstract rooted graphs. This permits upper bounds certified by a common rule
+for every edge in every packing.
+
+\begin{thm}[Local certificates]\label{t:local}
+For each integer \(R\ge0\), split one unit per edge between its endpoints by
+a rule depending only on the ordered contact graph within graph distance \(R\)
+of the edge. Let \(L_d(R)\) be the least possible uniform upper bound on the
+total assigned to one vertex. These numbers are computable by finite rational
+linear programs. With \(\tau_d\) the kissing number, \(L_d(0)=\tau_d/2\),
+and for every integer \(r\ge1\)
+\begin{equation}\label{eq:local}
+ c_d\ \le\ L_d(2r)\ \le\ (2r+1)^{d/r}\,c_d .
+\end{equation}
+In particular every strict upper bound on \(c_d\) admits such a certificate
+of finite radius.
+\end{thm}
+
+
+\paragraph{Context and limits.}
+In dimension two Harborth's formula is
+\(f_2(n)=\lfloor 3n-\sqrt{12n-3}\rfloor\) for \(n\ge 2\) \cite{Harborth}.
+In dimension three \(f_3(n)=6n-\Theta(n^{2/3})\). We refer to
+Bezdek and Khan \cite[Sections~4 and 7]{BK} for results and references.
+Both estimates are more precise than \eqref{eq:bulk} in those dimensions.
+In general the established upper estimates involving \(\tau_d n/2\) and
+a negative surface term are important. The distinction between \(\tau_d/2\)
+and the optimal average is crucial when a lattice achieving the kissing
+number is unavailable, as explained by Swanepoel \cite[Section~4.1]{Swan}.
+Here all balls are congruent. Allowing distinct radii gives a different
+average kissing number problem \cite{BG}.
+
+\subsection*{The sliding window}\label{sec:window}
+For the proofs write
+\[
+ a=\sup\{ e(P)/|P|:\ P\subset\RR^d
+             \text{ a nonempty finite packing}\}.
+\]
+Every ball of radius \(R\) contains at most \((2R+1)^d\) points of a packing,
+by comparing the disjoint open balls of radius \(1/2\) with the concentric
+ball of radius \(R+1/2\). Thus every degree is at most \(3^d-1\).
+In particular \(1\le a<\infty\), where the first inequality follows from
+long segments of the integer line.
+
+\begin{lem}[Sliding window]\label{l:slide}
+Let \(R>0\). A nonempty finite packing \(P\) has a nonempty intersection
+\(P'\) with an open ball of radius \(R\) such that
+\[
+ \frac{e(P')}{|P'|}\ge
+ \max\left\{0,\ \left(1-\frac1{2R}\right)_{\!+}^{d},\
+                  1-\frac{\kappa_{d-1}}{\kappa_d R}\right\}
+ \frac{e(P)}{|P|}.
+\]
+\end{lem}
+\begin{proof}
+Integrate over all window centres with ordinary Lebesgue measure. A point
+is counted with weight \(V=\kappa_dR^d\). Each contact is counted with
+weight \(U\), the intersection volume of two radius-\(R\) balls whose
+centres are one unit apart. If \(b\) is the largest contact ratio among
+the finitely many nonempty intersections, integrating the inequality
+between edge count and \(b\) times vertex count gives \(Ue(P)\le bV|P|\).
+
+When \(R>1/2\) the intersection contains the ball of radius \(R-1/2\)
+at the midpoint. A second estimate follows by slicing parallel to the
+line of centres. Two intervals of the same length differing by a unit
+translation lose at most one unit of length on intersection. The transverse
+projection has volume \(\kappa_{d-1}R^{d-1}\).
+Thus \(V-U\le\kappa_{d-1}R^{d-1}\), proving the claim.
+\end{proof}
+
+Applying Lemma~\ref{l:slide} with \(R=k/2\) and taking the supremum over
+\(P\) gives
+\[
+ (1-1/k)^d a\le P_d(k)\le a.
+\]
+The finite lists increase with \(k\), so \(c_d=a\), proving
+\eqref{eq:window}. In fact the second overlap estimate gives
+\begin{equation}\label{eq:capaccuracy}
+ 0\le c_d-P_d(k)\le\frac{2\kappa_{d-1}}{k\kappa_d}\,c_d .
+\end{equation}
+
+
+\subsection*{From a good window to a prescribed number of points}
+Fix \(d\ge2\). Put \(A=2\kappa_{d-1}/\kappa_d\). For \(n>1\) use
+\(x=n^{1/d}\) and \(R=(x-1)/2\). The window has at most \(n\) points, and
+the fraction of contact weight lost is at most
+\[
+ \min\{1,A/(x-1)\}\le (1+A)/x.
+\]
+For \(x\le1+A\) use the first entry of the minimum, and for larger \(x\)
+use the second. Comparing the window ratio with the maximum of
+\(f_d(m)/m\) for \(1\le m\le n\) now gives some such \(m\) with
+\begin{equation}\label{eq:m}
+ f_d(m)\ge c_dm\big(1-(1+A)n^{-1/d}\big).
+\end{equation}
+Indeed, this maximum dominates the ratio furnished by the lemma for every
+initial packing. If the factor is nonnegative we may take the supremum
+over initial packings. Otherwise the assertion is immediate, as it is for
+\(n=1\). This argument does not require an infinite optimizer.
+
+One cannot simply set \(m=n\) in \eqref{eq:m}. Instead put a packing
+on \(n-m\) points far away from an optimal \(m\)-point packing, so that
+\(f_d(n)\ge f_d(m)+f_d(n-m)\). For \(\alpha=1-1/d\), concavity gives
+\[
+ n^\alpha-(n-m)^\alpha\ge\alpha m n^{-1/d}.
+\]
+Since \(K_d\alpha=1+A\), strong induction starting at \(f_d(0)=0\)
+gives
+\[
+ f_d(n)\ \ge\
+ c_d\big(n-(1+A)m n^{-1/d}-K_d(n-m)^\alpha\big)
+ \ \ge\ c_d(n-K_dn^\alpha).
+\]
+The same argument works with \(A=d\) using the midpoint ball and
+Bernoulli's inequality when \(x\ge2\). The sharper value above satisfies
+\(K_d\sim\sqrt{2d/\pi}\) by the formula for the volume of a ball and
+Stirling's formula. In particular \(f_d(n)/(c_dn)\to1\) along any sequence
+with \(d\ge2\) and \(\sqrt d/n^{1/d}\to0\).
+
+\subsection*{A strict inequality by translation}
+\begin{lem}\label{l:join}
+Two translates of any nonempty \(n\)-point packing in \(\RR^d\) can be
+placed together without overlap and with at least \(\min(d,n)\) contacts
+between the copies.
+\end{lem}
+\begin{proof}
+Leave one copy \(P\) fixed and choose a shortest vector \(t\) for which
+\(\|t+x-y\|\ge1\) for all \(x,y\in P\). The feasible set is closed and
+nonempty and the norm has compact sublevel sets. Write \(T=\|t\|\).
+Taking \(x=y\) gives \(T\ge1\). If \(T=1\), each pair of corresponding
+points contributes a contact.
+
+Suppose \(T>1\). We show that the active vectors \(h=t+x-y\) of norm
+one span \(\RR^d\). Otherwise take a unit vector \(w\) perpendicular to
+all of them, choosing its sign to give \(t\cdot w\le0\). For small
+\(\delta>0\) set \(t'=(1-\delta)t+\sqrt{2\delta T}\,w\). For each active
+pair,
+\[
+ \|t'+x-y\|^2=1-2\delta h\cdot t+\delta^2T^2+2\delta T
+                 -2\delta\sqrt{2\delta T}\,t\cdot w\ge1
+\]
+because \(h\cdot t\le T\). All other constraints remain strict for small
+enough \(\delta\), by finiteness and continuity. Yet
+\(\|t'\|^2\le(1-\delta)^2T^2+2\delta T<T^2\) when
+\(0<\delta<2(1-1/T)\). This contradiction proves the spanning property,
+hence there are at least \(d\) distinct cross contacts.
+\end{proof}
+
+Apply the lemma to an optimal packing. With \(b=\min(d,n)\),
+\(f_d(2n)\ge2f_d(n)+b\), and the gain on every subsequent doubling
+is at least \(b\). Consequently
+\[
+ 2^j n c_d\ \ge\ f_d(2^jn)\ \ge\
+ 2^j f_d(n)+(2^j-1)b.
+\]
+Divide by \(2^j\) and let \(j\) tend to infinity. This proves the upper
+bound in \eqref{eq:bulk}. In dimension one only consecutive points can
+touch and consecutive integers give equality. This completes
+Theorem~\ref{t:main}.
+
+
+\sect{A local upper certificate}\label{sec:local}
+Write \(N_s(v)\) for the vertices at graph distance at most \(s\) from \(v\)
+and \(b_s(v)=|N_s(v)|\). In a contact graph,
+\(b_s(v)\le(2s+1)^d\). For an ordered edge \(uv\), its type \(t_R(u,v)\)
+is the isomorphism class of the graph induced by \(N_R(u)\cup N_R(v)\),
+with the ordered roots distinguished. The type contains no coordinates.
+
+Give every such type \(t\) a variable \(q(t)\in[0,1]\), the fraction paid
+to the first endpoint. Write \(t^*\) for the type with roots reversed.
+The program for \(L_d(R)\) minimizes \(z\) subject to
+\[
+ q(t)+q(t^*)=1,\qquad
+ \sum_{u\sim o} q(t_R(o,u))\le z.
+\]
+Use the second constraint once for each possible rooted induced ball
+\(N_{R+1}(o)\). The ordered edge types at \(o\) can be read exactly from
+that ball. Every shortest path of length at most \(R\) from either
+endpoint stays in it.
+
+To form the lists, enumerate graphs on at most \((2R+3)^d\) vertices
+with the indicated roots. Test the required graph distances to the root
+set and apply the geometric feasibility test of Section~\ref{sec:fixed}
+without the window constraint. This suffices because each candidate
+passing the tests occurs in itself. Conversely a patch in a larger graph
+contains the paths that determine its distances to the roots. The stated
+size cap follows by inclusion in the geometric ball of radius \(R+1\)
+about the first root. The program is rational, feasible by equal splitting,
+and attains its optimum. Summing all vertex loads proves \(c_d\le L_d(R)\).
+Ignoring extra layers gives monotonicity in \(R\), and equal splitting
+is forced for \(R=0\). This gives \(L_d(0)=\tau_d/2\).
+
+The finite allocation principle used below belongs to the theory of
+balanced loads and densest subgraphs \cite{AS,SV}. We give the elementary
+argument to specify what is needed of each patch.
+
+\begin{lem}\label{l:allocate}
+In a finite nonempty graph \(H\) there is an allocation invariant under
+automorphisms whose maximum load is at most
+\[
+ \max_{\varnothing\ne S\subseteq V(H)}\frac{|E(H[S])|}{|S|}.
+\]
+\end{lem}
+\begin{proof}
+There is nothing to do for an edgeless graph. Otherwise write the maximum
+as \(p/q\) with positive integers \(p,q\). Make \(q\) clones of each edge,
+\(p\) clones of each vertex, and join each edge clone to all clones of its
+endpoints. For a set of edge clones with endpoint set \(S\), its size
+is at most \(q|E(H[S])|\le p|S|\), the size of its neighbourhood.
+Hall's theorem matches every edge clone. Give \(1/q\) to the endpoint
+of each match and average the resulting allocation over all automorphisms.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:local}]
+Choose the allocation of Lemma~\ref{l:allocate} once per isomorphism
+class and transport it to each occurrence. On every contact patch it
+has maximum load at most \(c_d\). We now combine these allocations to
+obtain one rule valid on every packing.
+
+For an edge \(uv\) and \(1\le s\le r\), put
+\(M_s=\max(b_s(u),b_s(v))\), with \(M_0=1\).
+Each \(x\in N_s(u)\cap N_s(v)\) proposes its allocation of \(uv\) in the
+graph induced by \(N_s(x)\), with weight \(1/M_s\). Divide by the sum
+\(W_{uv}\) of all weights for this edge, over the indicated radii and
+centres. The proposed split depends only on \(t_{2r}(u,v)\), since
+all the balls and paths used to form these proposals are visible there.
+
+Both \(N_{s-1}(u)\) and \(N_{s-1}(v)\) lie in the intersection. Hence
+\[
+ W_{uv}\ \ge\ \sum_{s=1}^r\frac{M_{s-1}}{M_s}
+       \ \ge\ rM_r^{-1/r}\ \ge\ r(2r+1)^{-d/r}.
+\]
+The second inequality is the arithmetic-geometric mean inequality.
+At a fixed vertex \(u\), for each \(s\), the unnormalized load is at most
+\[
+ \frac1{b_s(u)}\sum_{x\in N_s(u)}
+       \big(\text{load at \(u\) in the allocation on \(N_s(x)\)}\big)
+ \ \le\ c_d.
+\]
+Indeed \(1/M_s\le1/b_s(u)\) for every incident edge. Summing in \(s\) and
+using the common lower bound on \(W_{uv}\) proves the desired estimate.
+Since \((2r+1)^{d/r}\to1\), the certificate assertion follows.
+\end{proof}
+
+\subsection*{When does the kissing number suffice?}
+Call a vertex full if its degree is \(\tau_d\). The next test concerns
+degrees in the whole packing, including neighbours outside the indicated
+ball.
+
+\begin{cor}\label{c:full}
+Equality \(2c_d=\tau_d\) holds if and only if there is an infinite
+packing in which every vertex is full. If no finite packing has a graph
+ball of radius \(s\) all of whose vertices are full, then
+\[
+ 2c_d\le\tau_d-(2s+1)^{-d}.
+\]
+\end{cor}
+\begin{proof}
+Under the finite obstruction, the graph balls of radius \(s\) centred at
+vertices that are not full cover every finite packing. At least a fraction
+\((2s+1)^{-d}\) of its vertices therefore lose at least one unit of degree.
+This proves the inequality.
+
+If \(2c_d=\tau_d\), choose finite witnesses with full balls of radii
+tending to infinity. Translate their roots to zero. Label all neighbours
+of each visited full vertex from \(1\) to \(\tau_d\), and record the
+endpoint of each finite walk specified by a word in these labels.
+Each word of length \(j\) is eventually defined and gives points in a
+fixed compact ball of radius \(j\). Take a diagonal convergent subsequence
+for this countable list. Two limit points either coincide or have distance
+at least one. Each word still has \(\tau_d\) distinct one-step extensions
+at distance one, since in the approximations those neighbours were
+mutually separated. Thus the set of distinct limits is a packing with all
+vertices full. It cannot be finite, by Lemma~\ref{l:join} and \(2c_d=\tau_d\).
+
+Conversely, in such an infinite packing take a vertex \(v\). Along some
+sequence \(s\to\infty\) we have \(b_{s-1}(v)/b_s(v)\to1\), since a uniform
+gap from one would force exponential growth. Vertices in the smaller ball
+keep all their contacts in the larger one. Hence \(2c_d\ge\tau_d\), and
+the reverse inequality follows from the degree bound.
+\end{proof}
+
+
+\sect{A lower bound from finite alphabets}\label{sec:ag}
+When the contact graph is sparse, a lower estimate for \(f_d(n)\) itself
+is useful. Passing from codewords to contacts is classical, as in
+Alon \cite{Alon}. Ashikhmin, Barg and Vl\u{a}du\c{t} \cite[Theorems~1
+and 2]{ABV} give exponentially many minimum-weight words. A related
+application of algebraic geometry codes to closest pairs is the proof
+of \cite[Theorem~5.9, p.~26]{KM}. The edge count calculated there is of
+order at least \(n^{3/2-\epsilon}\) along a sequence, for the bipartite
+construction in that paper. The statement on p.~25 of version 1 prints
+a larger exponent than the calculation on p.~26. We cite the latter
+for comparison and use no conclusion from that theorem.
+The following bound allows a general Euclidean alphabet and all large
+cardinalities.
+
+Take base-two logarithms in this section. Write
+\(H(x)=-x\log x-(1-x)\log(1-x)\). Fix an odd prime \(p\ge11\) and set
+\(q=p^2\). Suppose \(q\) letters form a packing in \(\RR^b\) with minimum distance one. Let
+\(\rho>0\) be the fraction of unordered pairs at distance one. Choose \(0<\delta<1\)
+with \(1-\delta>2/(p-1)\) and put
+\[
+ \cost=(1-\delta-1/(p-1))\log q,\quad
+ \rate=H(\delta)+\delta\log\rho-\frac{\log q}{p-1}
+                 -\log\frac{q}{q-1}.
+\]
+\begin{prop}\label{p:rate}
+If \(\rate>0\), then as \(\min\{d,\log n\}\to\infty\),
+\begin{equation}\label{eq:rate}
+ \log\frac{f_d(n)}n\ \ge\
+ (\rate-o(1))\min\left\{\frac{d}{b},\frac{\log n}{\cost}\right\}.
+\end{equation}
+The parameters of the alphabet and \(\delta\) are fixed in this limit.
+\end{prop}
+
+\begin{proof}
+For primes \(\ell\ne p\) tending to infinity take the modular curves
+\(X_0(\ell)\) over \(\FF_q\), with genus \(g\) and \(N\) rational points.
+Their standard genus and point estimates give
+\[
+ (\ell+1)/12-O(1)\le g\le(\ell+1)/12,\qquad
+ N\ge(p-1)(\ell+1)/12
+\]
+by \cite[Lemma~5 and Remark~6]{Rand}. The Drinfeld--Vl\u{a}du\c{t} bound gives
+\(N/g\to p-1\) \cite[Theorem~1.1]{LZ}. Thus \(N\sim(p-1)\ell/12\), and consecutive lengths ordered by \(\ell\)
+have ratio tending to one by the prime number theorem.
+
+Set \(a=\lfloor(1-\delta)N\rfloor\), \(w=N-a\). Apply
+\cite[Theorem~2 and its proof]{ABV}. Here \(N\ge(p-1)g\) and
+\(H(\delta)-(\log q)/(p-1)-\log(q/(q-1))>0\), so \(w/N\) lies
+strictly inside the positive interval required there for large \(N\).
+Their \(q\)-ary linear code \(C\) has length \(N\), minimum distance
+\(w\) and at least
+\[
+ 2^{\,N(H(\delta)-(\log q)/(p-1)-\log(q/(q-1))-o(1))}
+\]
+words of weight \(w\). In brief, their argument distributes the
+\(\binom Na\) reduced effective divisors on rational points over
+degree-\(a\) divisor classes. A largest class supplies sections with
+exactly those zero sets. One can evaluate the sections using a basis
+of each rational fibre of the associated line bundle, even at points in
+a chosen representative divisor. Since \(2g-2<a<N\), Riemann--Roch
+and injectivity of evaluation give dimension \(a-g+1\). Thus
+\(\log |C|=N(\cost+o(1))\).
+
+
+Independently in each coordinate, choose a uniform random bijection from
+\(\FF_q\) to the given alphabet. Concatenate the corresponding vectors
+in orthogonal blocks and divide by \(\sqrt w\). Distinct words give
+points at least one unit apart. Each pair of words at Hamming distance
+\(w\) now gives a contact with probability \(\rho^w\). By linearity,
+every codeword has as many such partners as there are minimum-weight
+words. Taking expectations gives a packing of \(|C|\) points in
+dimension \(bN\) with at least \(|C|2^{N(\rate-o(1))}/2\) contacts.
+
+For fixed \(0<\xi<1\) let \(T=\min\{d/b,(\log n)/\cost\}\).
+Take a length \(N\sim(1-\xi)T\), possible by the consecutive-length
+property. Eventually \(bN\le d\) and \(|C|\le n\). Take separated
+translated copies until fewer than \(|C|\) points remain, then add
+the remaining points far apart. At least \(n/2\) points belong to full
+copies. We obtain a limit inferior for \((\log(f_d(n)/n))/T\) of
+at least \((1-\xi)\rate\) for every such \(\xi\).
+\end{proof}
+
+\begin{cor}\label{c:exp}
+The coefficient satisfies
+\(\displaystyle\liminf_{d\to\infty}(\log c_d)/d>0.0074347\).
+Moreover
+\[
+ \log(f_d(n)/n)=\Theta(\min\{d,\log n\})
+ \qquad\text{as }\min\{d,\log n\}\to\infty.
+\]
+For any \(\epsilon>0\), if \(n\) is large enough and
+\(d\ge C_\epsilon\log n\) for a suitable \(C_\epsilon\), then
+\(f_d(n)\ge n^{3/2-\epsilon}\).
+\end{cor}
+
+\begin{proof}
+Use the classical \(276\) equiangular lines from the Witt design
+\cite{Witt,Equi}. We describe the coordinates to specify the alphabet
+and the exact count. Let \(\pi\) project onto the sum-zero hyperplane
+in \(\RR^{23}\). For each pair \((x,h)\) below take the vector
+\((\pi x,h\sqrt{3/23})\) in that hyperplane direct sum a line,
+\[
+ (2e_j,-3)\quad(1\le j\le23),\qquad
+ (\1_B,1)\quad(B\text{ one of the 253 blocks of the }4\text{-}(23,7,1)
+       \text{ design}).
+\]
+Distinct blocks meet in one or three points. For an explicit finite
+description take the supports of all weight-seven binary multiples
+of \(1+X+X^5+X^6+X^7+X^9+X^{11}\) with multiplier of degree at most
+eleven. The accompanying program enumerates the \(4096\) multipliers
+and verifies the block count and all intersections. These are the only
+design properties needed here.
+
+All the vectors have squared norm five and distinct vectors have inner
+product \(1\) or \(-1\). Include both signs and divide by \(\sqrt8\).
+Each of the \(552\) points touches \(275\) others. Delete the first
+\(23\) vectors as displayed, which form a clique. The remaining
+\(529\) points have
+\[
+ 552\cdot275/2-23\cdot275+\binom{23}{2}=69828=\tfrac12\binom{529}2
+\]
+contacts. Take \(p=23,\ b=23,\ \rho=1/2,\ \delta=1/3\).
+Then
+\[
+ \rate=\log(792/529)-(\log529)/22>2039/11924,
+ \qquad \rate/23>0.0074347 .
+\]
+For the first strict inequality one can check the integer comparison
+\(792^{11924}>2^{2039}\,529^{12466}\).
+
+For each \(d\) choose \(n\) large enough that \(T=d/23\), and use
+\(c_d\ge f_d(n)/n\) in \eqref{eq:rate}. This proves the first assertion.
+The same alphabet gives the logarithmic lower bound at arbitrary sizes.
+The upper bound follows from degrees at most \(\min(n-1,3^d-1)\).
+
+For the last assertion take the regular simplex on \(q=p^2\) letters,
+so \(b=q-1,\ \rho=1\). Fix \(K>2\), and take
+\(\delta=1-K/(p-1)\) for large primes \(p\). As \(p\to\infty\),
+\[
+ \cost\sim 2(K-1)(\log p)/p,\qquad
+ \rate\sim (K-2)(\log p)/p .
+\]
+Thus \(\rate/\cost\) tends to \((K-2)/(2(K-1))\).
+First choose \(K\) and then \(p\) large enough to have
+\(\rate/\cost>1/2-\epsilon\). Keep both fixed and apply
+\eqref{eq:rate} with \(d\ge (b/\cost)\log n\).
+\end{proof}
+
+
+\sect{Scope and verification}\label{sec:checks}
+Theorem~\ref{t:phase} identifies the full range of asymptotic completeness.
+Theorems~\ref{t:missing} and~\ref{t:second} give leading constants under
+their stated hypotheses. It remains to find a sharp equivalent throughout
+the intermediate range and to determine the limiting fraction at
+\(n\sim\lambda d^{3/2}\). Theorem~\ref{t:allsub} restricts one family at
+larger sizes. It leaves the unrestricted question of
+\cite[Section~8]{Neroli} open. At fixed dimension even the comparison
+\(c_5=20\) remains undecided by these arguments. We regard these results
+as partial progress on Erd\H{o}s Problem 1084.
+
+\paragraph{Formal scope.}
+The accompanying Lean 4 development defines the extremum by counting
+unordered pairs in finite subsets of Euclidean space.
+It proves the finite bounds \eqref{eq:missing}, \eqref{eq:ovoid},
+\eqref{eq:finite2} and \eqref{eq:dyadic}, the explicit two-sided comparison
+giving \eqref{eq:all}, and the equivalence \eqref{eq:phase} for arbitrary
+sequences, using \(n^2/d^3\to0\) on the right. The code also treats
+the fixed-dimension estimates \eqref{eq:window}, \eqref{eq:bulk} and
+\eqref{eq:finite}. The general passage to \eqref{eq:sharp} takes the
+asymptotic prime input as an explicit hypothesis. The prime-cube case
+does not require that input. The exact projected examples over all prime
+powers, the remaining asymptotic deductions, the angular estimate, the
+local allocation theorem, the quadratic-form selection theorem, the
+algebraic-curve argument and the use of quantifier elimination are
+presented as mathematical arguments outside that formal claim.
+
+
+\paragraph{Checks and disclosure.}
+Two short Python programs reproduce selected finite instances of the code
+constructions and the exact finite checks used for the alphabet and the
+rate. They use integer arithmetic. Sample instances are checks of formulas,
+not evidence for a limiting assertion. The README identifies the theorem
+names, software versions and reproduction commands.
+
+This project was directed by Juan Camilo Osorio-Oviedo. OpenAI Codex agents
+carried out the mathematical research, drafting, computations and Lean
+formalization. Separate AI reviewers examined the arguments against
+the source material. No independent human mathematical verification or
+peer review is claimed.
+
+
+\begin{thebibliography}{99}\small
+\setlength{\itemsep}{3pt}
+\bibitem{Alon}
+N. Alon, \href{https://web.math.princeton.edu/~nalon/PDFS/kissing2.pdf}
+{Packings with large minimum kissing numbers}. Author's version.
+
+\bibitem{AS}
+V. Anantharam and J. Salez, \href{https://arxiv.org/abs/1312.4494}
+{The densest subgraph problem in sparse random graphs}, arXiv:1312.4494.
+
+\bibitem{ABV}
+A. Ashikhmin, A. Barg and S. Vl\u{a}du\c{t},
+\href{https://user.eng.umd.edu/~abarg/reprints/EML01.pdf}
+{Linear codes with exponentially many light vectors},
+J. Combin. Theory Ser. A \textbf{96} (2001), 396--399.
+
+\bibitem{Balla}
+I. Balla, \href{https://arxiv.org/abs/2305.19047}{Small codes},
+arXiv:2305.19047.
+
+\bibitem{Basu}
+S. Basu, \href{https://arxiv.org/abs/1409.1534}
+{Algorithms in real algebraic geometry, a survey}, arXiv:1409.1534.
+
+\bibitem{BK}
+K. Bezdek and M. A. Khan, \href{https://arxiv.org/abs/1601.00145}
+{Contact numbers for sphere packings}, arXiv:1601.00145.
+
+\bibitem{EPAD}
+Bitmatico, \href{https://doi.org/10.5281/zenodo.25579938}
+{Erd\H{o}s problem 1084 near the cross-polytope}, December 2026.
+See also the public notes on \href{https://erdosproblemaday.com/submission/y6g8x8}
+{specific offsets} by F. Moreno Ruiz and on
+\href{https://erdosproblemaday.com/submission/vxu4nb}{the near-cross-polytope
+regime} by backlands420.
+
+\bibitem{BL}
+X. Blanc and M. Lewin, \href{https://arxiv.org/abs/1504.01153}
+{The crystallization conjecture, a review}, arXiv:1504.01153.
+
+\bibitem{BG}
+M. Bockhaus and A. Glazyrin, \href{https://arxiv.org/abs/2610.36675}
+{New upper bounds for average kissing numbers}, arXiv:2610.36675.
+
+\bibitem{Equi}
+H. Cohn, A. Kumar and G. Minton,
+\href{https://arxiv.org/abs/1308.3188}{Optimal simplices and codes in
+projective spaces}, arXiv:1308.3188, p.~12.
+
+\bibitem{DH}
+C. Ding and Z. Heng,
+\href{https://arxiv.org/abs/1804.05516}{The subfield codes of ovoid codes},
+arXiv:1804.05516.
+
+\bibitem{E46}
+P. Erd\H{o}s, \href{https://www.renyi.hu/~p_erdos/1946-03.pdf}
+{On sets of distances of \(n\) points}, Amer. Math. Monthly
+\textbf{53} (1946), 248--250.
+
+\bibitem{E75}
+P. Erd\H{o}s, \href{https://www.renyi.hu/~p_erdos/1975-25.pdf}
+{On some problems of elementary and combinatorial geometry},
+Ann. Mat. Pura Appl. \textbf{103} (1975), 99--108.
+
+\bibitem{FGH}
+T. Feng, G. Ge and S. Hu,
+\href{https://arxiv.org/abs/1212.0347}
+{Association schemes related to Delsarte--Goethals codes},
+J. Algebraic Combin. \textbf{40} (2014), 601--631.
+
+\bibitem{Harborth}
+H. Harborth, L\"osung zu Problem 664A,
+Elem. Math. \textbf{29} (1974), 14--15.
+
+\bibitem{He}
+J. He, \href{https://hexagonmath.org/pdf/2612.02972v1}
+{Spherical codes with \(2d+k\) points}, preprint, 2026.
+
+\bibitem{KM}
+Karthik C. S. and P. Manurangsi, \href{https://arxiv.org/abs/1812.00901v1}
+{On closest pair in Euclidean metric, monochromatic is as hard as bichromatic},
+arXiv:1812.00901v1.
+
+\bibitem{LZ}
+P. Lebacque and A. Zykin,
+\href{https://www.numdam.org/item/10.5802/pmb.a-135.pdf}
+{Asymptotic methods in number theory and algebraic geometry},
+Thm.~1.1, doi:10.5802/pmb.a-135.
+
+\bibitem{LN}
+Q. Lin and L. Niu, \href{https://arxiv.org/abs/2609.35079}
+{Polynomially superlinear growth of set-coloring Ramsey numbers},
+arXiv:2609.35079.
+
+\bibitem{Neroli}
+Z. Neroli,
+\href{https://github.com/OurGoldbachProofs/Our-Proof-Nero/blob/ee2ee21bd4c36ef7533072a0280c80b0212f4bea/Erd%C5%91s%20Problem%201084%EF%BC%9A%20Contact%20numbers%20of%20congruent%20balls%20in%20high%20dimensions/paper.pdf}
+{Erd\H{o}s problem, contact numbers of congruent balls in high dimensions},
+December 2026 preprint, revision \texttt{ee2ee21} of the public repository.
+
+\bibitem{Rand}
+H. Randriam,
+\href{https://arxiv.org/abs/1801.01055}
+{Gaps between prime numbers and tensor rank of multiplication in finite fields},
+arXiv:1801.01055.
+
+\bibitem{SV}
+H.-H. Su and H. T. Vu,
+\href{https://arxiv.org/abs/1907.12443}
+{Distributed dense subgraph detection and low outdegree orientation},
+arXiv:1907.12443.
+
+\bibitem{Swan}
+K. J. Swanepoel, \href{https://arxiv.org/abs/1702.00066}
+{Combinatorial distance geometry in normed spaces}, arXiv:1702.00066.
+
+\bibitem{Witt}
+\href{https://mathworld.wolfram.com/WittDesign.html}{Witt design},
+Wolfram MathWorld, construction on 23 points.
+\end{thebibliography}
+\end{document}
